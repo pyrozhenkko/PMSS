@@ -1,12 +1,15 @@
-# Add project specific R8 rules here.
-# AGP will combine all keep rule files in src/main/keepRules to pass to R8
-#
-# For more details, see
-#   https://d.android.com/r/tools/r8/keep-rules
+# R8 rules of the release build (AGP passes every file of src/main/keepRules to R8).
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Readable stack traces in the logs and in Play Console
+-keepattributes SourceFile,LineNumberTable,Signature,*Annotation*
+
+# Gson fills these classes by reflection from the cloud JSON: the field names must stay
+-keep class com.example.lab1.data.remote.dto.** { *; }
+
+# Lab 7: no debug logs in release. Log.d/v/i calls are removed with their arguments;
+# warnings and errors (Log.w/Log.e) stay, because every error must reach Logcat.
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+}

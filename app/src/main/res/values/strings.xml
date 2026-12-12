@@ -1,3 +1,16 @@
 <resources>
-    <string name="app_name">lab1</string>
+    <string name="app_name">Safe Box Guardian</string>
+
+    <!-- Tabs -->
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_ble">BLE</string>
+    <string name="tab_control">Control</string>
+    <string name="tab_analytics">Analytics</string>
+    <string name="tab_scenarios">Scenarios</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Messages shown as pop-ups -->
+    <string name="error_generic">Something went wrong</string>
+    <string name="msg_offline_queued">No Internet - data is queued (Pending)</string>
+    <string name="msg_ble_permission">Bluetooth permissions are required for scanning</string>
 </resources>

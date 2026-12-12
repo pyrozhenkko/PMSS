@@ -15,6 +15,7 @@ local.properties
 
 # Signing / Firebase secrets
 *.jks
+keystore.properties
 *.keystore
 google-services.json
 
